@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1976d2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LifeLog">
+  <meta name="description" content="GPS滞在記録ライフログアプリ">
+
+  <title>ライフログ</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <h1>ライフログ</h1>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+
+    <!-- ホームタブ -->
+    <div id="tab-home" class="tab-content active">
+      <div class="card">
+        <div class="info-box">
+          <strong>使い方</strong>
+          「ログ開始」を押すと GPS 監視を開始します。<br>
+          同じ場所に 15 分以上いると自動で滞在記録が作成されます。
+        </div>
+        <p id="status" class="status">待機中 — 「ログ開始」を押してください</p>
+        <div class="btn-group">
+          <button id="btn-start" class="btn btn-primary">▶ ログ開始</button>
+          <button id="btn-stop"  class="btn btn-danger" disabled>■ ログ停止</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 今日の滞在タブ -->
+    <div id="tab-stays" class="tab-content">
+      <div class="card">
+        <h2 id="stays-date"></h2>
+        <ul id="stay-list" class="stay-list">
+          <li class="empty">まだ滞在記録がありません</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- エクスポートタブ -->
+    <div id="tab-export" class="tab-content">
+      <div class="card">
+        <p class="export-desc">
+          当日の滞在ログを Markdown 形式でダウンロードします。
+        </p>
+        <p class="preview-label">プレビュー</p>
+        <pre id="export-preview" class="preview-box">（記録なし）</pre>
+        <button id="btn-export" class="btn btn-primary btn-full">
+          ↓ Markdown ダウンロード
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ボトムナビゲーション -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="home">
+      <span class="icon">🏠</span>
+      ホーム
+    </button>
+    <button class="tab-btn" data-tab="stays">
+      <span class="icon">📍</span>
+      今日の滞在
+    </button>
+    <button class="tab-btn" data-tab="export">
+      <span class="icon">📄</span>
+      エクスポート
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
